@@ -1,0 +1,30 @@
+<h2>Todo List</h2>
+<a href="/logout">Logout</a>
+
+<form action="/tasks" method="POST">
+    <input name="title" required>
+    <button>Thêm</button>
+</form>
+
+<ul>
+<% tasks.forEach(task => { %>
+    <li>
+        <%= task.title %>
+        (<%= task.isDone ? "Hoàn thành" : "Chưa xong" %>)
+
+        <% if (!task.isDone) { %>
+            <form action="/tasks/<%= task._id %>/done?_method=PUT" method="POST">
+                <button>Done</button>
+            </form>
+        <% } %>
+
+        <% if (currentRole === "admin") { %>
+            <a href="/assign/<%= task._id %>">Phân quyền</a>
+        <% } %>
+
+        <form action="/tasks/<%= task._id %>?_method=DELETE" method="POST">
+            <button>Xóa</button>
+        </form>
+    </li>
+<% }) %>
+</ul>

@@ -1,0 +1,18 @@
+<h2>Phân quyền task</h2>
+
+<form action="/assign/<%= task._id %>" method="POST">
+
+    <% users.forEach(user => { %>
+        <div>
+            <input 
+                type="checkbox" 
+                name="userId" 
+                value="<%= user._id %>"
+                <%= task.users.some(u => u._id.toString() === user._id.toString()) ? "checked" : "" %>
+            >
+            <%= user.username %>
+        </div>
+    <% }) %>
+
+    <button type="submit">Lưu phân quyền</button>
+</form>
