@@ -1,4 +1,6 @@
 <h2>Todo List</h2>
+
+Xin chào: <strong><%= currentUser?.username %></strong> |
 <a href="/logout">Logout</a>
 
 <form action="/tasks" method="POST">
@@ -12,6 +14,27 @@
         <%= task.title %>
         (<%= task.isDone ? "Hoàn thành" : "Chưa xong" %>)
 
+        <br>
+
+        <!--  PHẦN HIỂN THỊ NGƯỜI ĐƯỢC GIAO -->
+        <% if (task.users && task.users.length > 0) { %>
+            <strong>Được giao cho:</strong><br>
+            <% task.users.forEach(u => { %>
+                <%= u.username %> -
+
+                <% if (task.completedBy.some(c => c._id.toString() === u._id.toString())) { %>
+                    Đã hoàn thành
+                <% } else { %>
+                    Chưa hoàn thành
+                <% } %>
+
+                <br>
+            <% }) %>
+        <% } else { %>
+            <i>Chưa phân công</i><br>
+        <% } %>
+
+        <!-- NÚT DONE -->
         <% if (!task.isDone) { %>
             <form action="/tasks/<%= task._id %>/done?_method=PUT" method="POST">
                 <button>Done</button>
