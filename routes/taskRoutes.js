@@ -29,17 +29,30 @@ router.get("/", isLoggedIn, async (req, res) => {
 
 
 /* =========================
-   TẠO TASK (ADMIN)
+   TẠO TASK 
 ========================= */
 
-router.post("/tasks", isLoggedIn, isAdmin, async (req, res) => {
+router.post("/tasks", isLoggedIn, async (req, res) => {
 
     const { title, users } = req.body;
 
-    await Task.create({
-        title,
-        users: Array.isArray(users) ? users : [users] // đảm bảo là mảng
-    });
+    // Nếu là admin
+    if (req.session.role === "admin") {
+
+        await Task.create({
+            title,
+            users: users
+                ? (Array.isArray(users) ? users : [users])
+                : []
+        });
+
+    } else {
+        // Nếu là normal → tự động gán cho chính mình
+        await Task.create({
+            title,
+            users: [req.session.userId]
+        });
+    }
 
     res.redirect("/");
 });
